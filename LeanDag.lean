@@ -644,6 +644,10 @@ import LeanDag.KPartialSparse.Model.Close
 import LeanDag.KPartialSparse.Helpers.Close
 import LeanDag.KPartialSparse.Close.Statement
 import LeanDag.KPartialSparse.Close.Proof
+import LeanDag.KPartialSparse.Exec.Record
+import LeanDag.KPartialSparse.Exec.Rule
+import LeanDag.KPartialSparse.Exec.Trace
+import LeanDag.KPartialSparse.Exec.Check
 import LeanDag.Scheme.Model.Deliver
 import LeanDag.Scheme.Helpers.Deliver
 import LeanDag.Scheme.Helpers.Validity

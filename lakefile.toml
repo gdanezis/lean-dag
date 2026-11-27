@@ -26,3 +26,8 @@ name = "LeanDag"
 # structures fails the build instead of silently trivialising every theorem.
 [[lean_lib]]
 name = "LeanDagTest"
+
+# Checks simulator traces of the sparse K-partial DAG against the computed rule.
+[[lean_exe]]
+name = "kpartial-check"
+root = "LeanDagExec.KPartialCheck"
