@@ -119,6 +119,7 @@ class Config:
     oracle_loss: bool = False  # adapt: plan with each receiver's true current incoming loss (a bound, not a protocol)
     own_floor: bool = True  # adapt: a sender plans for at least its own loss estimate at every receiver
     margin_ctl: tuple = (2.0, 0.05, 1.0, 30.0)  # adapt: margin times this after a round with a miss, minus this after one without, min, max
+    whole_loss: bool = False  # a delivery with a fragment lost is lost whole, unseen (the Rust simulator's datagrams)
     crash: tuple | None = None  # (validators, time): from then on they build and send nothing
     outage: tuple | None = None  # (validator, start, duration): it receives nothing meanwhile
     seed: int = 1
@@ -499,6 +500,8 @@ class Sim:
                 if i >= len(js):
                     break
                 lost.add(i)
+        if lost and cfg.whole_loss:
+            return
         got = mask
         for i in lost:
             got &= ~(1 << (blk.base + js[i]))

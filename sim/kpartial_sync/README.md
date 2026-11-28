@@ -7,6 +7,7 @@ none equivocates. It compares ways of repairing lost or late fragments.
 python3 run.py [n]          # all sweeps, about 16 minutes at n = 100 on 14 cores
 python3 adapt_eval.py [n]   # adaptive control against fixed budgets, about 12 minutes
 python3 adapt_trace.py [n]  # adaptation to a change of loss, about 1 minute
+python3 crosscheck.py JSON  # the cross-check with the Rust simulator (mysticeti)
 ```
 
 The sweeps run in worker processes. A worker that dies (an interpreter crash
@@ -42,6 +43,10 @@ use small settings (n = 20–30, a few rounds) that run in seconds.
 - `jitter_steps = ((t, j), ...)` sets the mean jitter to j at time t.
 - `outage = (v, t, d)` drops every packet sent to v during [t, t + d).
 - `crash = (vs, t)`: the validators vs build and send nothing from time t.
+- `whole_loss = True`: a delivery with a fragment lost is lost whole, and the
+  receiver sees none of it (the datagrams of the Rust simulator). Off by
+  default; the pull here does not recover from it in every case (a block
+  lost whole and referenced only by its author's next block, also lost).
 - Every packet pays 80 B of IPv6, UDP and encryption framing.
 
 **Blocks.**
